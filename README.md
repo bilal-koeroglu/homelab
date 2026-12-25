@@ -11,8 +11,8 @@ graph TD
     Internet --- Router["Router<br/>192.168.178.1"]
     Router ---|LAN| PVE["Proxmox VE<br/>192.168.178.10"]
     Router -.-|WLAN| Laptop["Laptop<br/>Verwaltung im Browser"]
+    PVE --- DEB["debian01 (Debian 13, nginx)<br/>192.168.178.57"]
     PVE -.- DC["Domänencontroller (geplant)<br/>192.168.178.11"]
-    PVE -.- DEB["Debian-VM (geplant)<br/>192.168.178.12"]
 ```
 
 ## Hardware
@@ -30,8 +30,21 @@ graph TD
 |---|---|---|
 | Router / Gateway / DNS | 192.168.178.1 | in Betrieb |
 | Proxmox VE | 192.168.178.10 | in Betrieb |
+| debian01 | 192.168.178.57 | in Betrieb |
 | Domänencontroller | 192.168.178.11 | geplant |
-| Debian-VM | 192.168.178.12 | geplant |
+
+## Virtuelle Maschinen
+
+### debian01
+
+| Eigenschaft | Wert |
+|---|---|
+| Betriebssystem | Debian 13 |
+| CPU / RAM / Festplatte | 1 Kern / 1 GB / 10 GB |
+| Netzwerk | Bridge `vmbr0`, feste IP über den Router |
+| Dienste | SSH, nginx |
+
+Einrichtung Schritt für Schritt, mit Fehlern und Lösungen: [debian01.md](debian01.md)
 
 ## Entscheidungen
 
@@ -43,9 +56,9 @@ Ein Typ-1-Hypervisor braucht selbst wenig RAM. Bei 8 GB bleibt so mehr für die 
 
 ZFS bietet mehr Funktionen, braucht aber mehr Arbeitsspeicher.
 
-### Feste IP außerhalb des DHCP-Bereichs
+### Feste IP-Adressen
 
-Der Server ist immer unter derselben Adresse erreichbar, und es entsteht kein IP-Adresskonflikt.
+Proxmox hat eine statische IP außerhalb des DHCP-Bereichs. `debian01` bekommt vom Router immer dieselbe Adresse. So sind beide immer erreichbar, und es entsteht kein IP-Adresskonflikt.
 
 ### LAN statt WLAN
 
@@ -65,7 +78,9 @@ Für ein Testlabor ausreichend. Produktiv würde ich das Enterprise-Repository n
 ## Fahrplan
 
 - [x] Proxmox VE installieren und aktualisieren
-- [ ] Debian-VM mit SSH-Login per Schlüssel
+- [x] Debian-VM mit SSH-Zugang und Webserver
+- [ ] SSH-Login per Schlüssel statt Passwort
+- [ ] Samba-Freigabe für Windows-Clients
 - [ ] Backup erstellen und Rücksicherung testen
 - [ ] Active Directory und PowerShell-Skripte
 - [ ] Netzwerk mit OPNsense, VLANs und WireGuard
