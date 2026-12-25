@@ -44,7 +44,7 @@ graph TD
 | Netzwerk | Bridge `vmbr0`, feste IP über den Router |
 | Dienste | SSH, nginx |
 
-Einrichtung Schritt für Schritt, mit Fehlern und Lösungen: [debian01.md](debian01.md)
+Umsetzung, Entscheidungen und Probleme: [debian01.md](debian01.md)
 
 ## Entscheidungen
 
@@ -86,3 +86,10 @@ Für ein Testlabor ausreichend. Produktiv würde ich das Enterprise-Repository n
 - [ ] Netzwerk mit OPNsense, VLANs und WireGuard
 - [ ] Azure und Entra ID
 - [ ] Automatisierung mit Docker und Ansible
+
+## Verlauf
+
+| Datum | Was ist passiert |
+|---|---|
+| 24.12.2026 | Proxmox VE installiert und aktualisiert |
+| 25.12.2026 | Debian-Server mit SSH und nginx aufgebaut |
