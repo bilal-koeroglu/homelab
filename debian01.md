@@ -1,83 +1,79 @@
-# debian01: Debian-Server mit SSH und nginx
-
-Mein erster eigener Linux-Server im Homelab. Debian 13 läuft als virtuelle Maschine auf Proxmox, wird per SSH verwaltet und stellt mit nginx eine Webseite im Heimnetz bereit.
+# debian01: Mein erster Debian-Server
 
 [Zurück zur Übersicht](README.md)
 
-## Übersicht
+## Ziel
+
+Ich wollte einen eigenen Linux-Server aufbauen, der ohne grafische Oberfläche läuft, den ich von meinem PC aus verwalten kann und der einen Dienst im Heimnetz bereitstellt.
+
+## Das System
 
 | Komponente | Details |
 |---|---|
-| Betriebssystem | Debian 13 (VM auf Proxmox VE) |
-| Hostname | `debian01` |
+| Betriebssystem | Debian 13 |
+| Plattform | VM auf Proxmox VE |
 | Ressourcen | 1 Kern, 1 GB RAM, 10 GB Festplatte |
-| Netzwerk | Bridge `vmbr0`, feste IPv4-Adresse per DHCP-Reservierung im Router |
-| Verwaltung | SSH aus der Windows PowerShell |
-| Webserver | nginx |
+| Netzwerk | Bridge `vmbr0`, 192.168.178.57 |
+| Dienste | SSH, nginx |
 
-`<benutzer>` und `<server-ip>` sind Platzhalter und müssen durch eigene Werte ersetzt werden.
+## Umsetzung
 
-## Einrichtung
-
-### 1. System aktualisieren und sudo einrichten
-
-Als `root`:
+**System und Benutzer:** Nach der Installation habe ich Debian aktualisiert und meinen Benutzer in die Gruppe `sudo` aufgenommen.
 
 ```bash
 apt update && apt upgrade -y
 apt install sudo -y
-usermod -aG sudo <benutzer>
+usermod -aG sudo bilal
 ```
 
-Nach erneuter Anmeldung als normaler Benutzer testen. Die Ausgabe muss `root` sein:
-
-```bash
-sudo whoami
-```
-
-### 2. Per SSH verbinden
-
-IP-Adresse auf dem Server anzeigen:
-
-```bash
-ip a
-```
-
-Vom PC aus verbinden:
+**Verwaltung:** Ich verbinde mich per SSH aus der Windows PowerShell und brauche die Konsole in Proxmox dafür nicht mehr.
 
 ```powershell
-ssh <benutzer>@<server-ip>
+ssh bilal@192.168.178.57
 ```
 
-### 3. Feste IP-Adresse vergeben
+**Feste IP:** Im Router habe ich eine DHCP-Reservierung angelegt, damit der Server immer dieselbe Adresse bekommt.
 
-Im Router ist eingestellt, dass der Server immer dieselbe IPv4-Adresse bekommt. Der Server bezieht sie weiterhin per DHCP, an der VM selbst ist keine Änderung nötig.
-
-### 4. nginx installieren
+**Webserver:** Ich habe nginx installiert und die Standardseite durch eine eigene ersetzt.
 
 ```bash
 sudo apt install nginx -y
-systemctl status nginx
-```
-
-Der Dienst muss als `active (running)` und `enabled` angezeigt werden.
-
-### 5. Eigene Startseite anlegen
-
-```bash
 echo "<h1>Hallo von debian01</h1>" | sudo tee /var/www/html/index.html
 ```
 
-Die Seite ist danach im Heimnetz unter `http://<server-ip>` erreichbar.
+Danach habe ich mit `systemctl status nginx` geprüft, ob der Dienst läuft. Die Seite ist im Heimnetz unter `http://192.168.178.57` erreichbar.
 
-## Fehler und Lösungen
+**Snapshots:** Zum Schluss habe ich in Proxmox zwei Snapshots der VM erstellt.
 
-| Fehler | Ursache | Lösung |
+## Entscheidungen
+
+### Eigener Benutzer mit sudo statt root
+
+So mache ich nicht versehentlich etwas kaputt. Adminrechte hole ich mir nur für die Befehle, die sie wirklich brauchen.
+
+### Feste IP im Router statt in Debian
+
+Der Router vergibt die Adressen in meinem Netz. Mit der Reservierung bleibt alles an einer Stelle, und keine Adresse wird doppelt vergeben.
+
+### nginx als erster Dienst
+
+Ein Webserver stellt eine Webseite bereit. Damit konnte ich direkt im Browser testen, ob der Server von anderen Geräten aus erreichbar ist.
+
+## Probleme und Lösungen
+
+| Problem | Ursache | Lösung |
 |---|---|---|
 | `Login incorrect` | Vermutlich Befehl statt Benutzername am Login-Prompt eingegeben | Zuerst mit dem Benutzernamen anmelden |
 | `Unit ngninx.service could not be found` | Tippfehler im Dienstnamen | `systemctl status nginx` |
+
+## Was ich gelernt habe
+
+- Eine Bridge arbeitet wie ein virtueller Switch. Über `vmbr0` hängt die VM wie ein eigenes Gerät im Heimnetz.
+- amd64 ist die 64-Bit-Architektur für AMD- und Intel-Prozessoren.
+- Fehlermeldungen genau lesen. Bei nginx stand der Tippfehler direkt in der Meldung.
 
 ## Nächste Schritte
 
 - [ ] SSH-Anmeldung mit Schlüssel statt Passwort
 - [ ] Samba-Freigabe für Windows-Clients
+- [ ] Backup erstellen und Rücksicherung testen
