@@ -79,12 +79,13 @@ Für ein Testlabor ausreichend. Produktiv würde ich das Enterprise-Repository n
 
 - [x] Proxmox VE installieren und aktualisieren
 - [x] Debian-VM mit SSH-Zugang und Webserver
-- [ ] SSH-Login per Schlüssel statt Passwort
+- [x] SSH-Login per Schlüssel
+- [ ] SSH-Anmeldung per Passwort abschalten
 - [ ] Samba-Freigabe für Windows-Clients
 - [ ] Backup erstellen und Rücksicherung testen
 - [ ] Active Directory und PowerShell-Skripte
-- [ ] Netzwerk mit OPNsense, VLANs und WireGuard
 - [ ] Azure und Entra ID
+- [ ] Netzwerk mit OPNsense, VLANs und WireGuard
 - [ ] Automatisierung mit Docker und Ansible
 
 ## Verlauf
@@ -93,3 +94,4 @@ Für ein Testlabor ausreichend. Produktiv würde ich das Enterprise-Repository n
 |---|---|
 | 24.12.2026 | Proxmox VE installiert und aktualisiert |
 | 25.12.2026 | Debian-Server mit SSH und nginx aufgebaut |
+| 26.12.2026 | SSH-Login per Schlüssel eingerichtet |
