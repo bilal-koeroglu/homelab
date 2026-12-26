@@ -32,6 +32,17 @@ usermod -aG sudo bilal
 ssh bilal@192.168.178.57
 ```
 
+**SSH-Schlüssel:** Ich habe auf meinem PC ein Schlüsselpaar erzeugt und den öffentlichen Schlüssel auf dem Server in `~/.ssh/authorized_keys` eingetragen. Der private Schlüssel ist mit einer Passphrase geschützt.
+
+```powershell
+ssh-keygen -t ed25519
+```
+
+```bash
+chmod 700 ~/.ssh
+chmod 600 ~/.ssh/authorized_keys
+```
+
 **Feste IP:** Im Router habe ich eine DHCP-Reservierung angelegt, damit der Server immer dieselbe Adresse bekommt.
 
 **Webserver:** Ich habe nginx installiert und die Standardseite durch eine eigene ersetzt.
@@ -43,13 +54,17 @@ echo "<h1>Hallo von debian01</h1>" | sudo tee /var/www/html/index.html
 
 Danach habe ich mit `systemctl status nginx` geprüft, ob der Dienst läuft. Die Seite ist im Heimnetz unter `http://192.168.178.57` erreichbar.
 
-**Snapshots:** Zum Schluss habe ich in Proxmox zwei Snapshots der VM erstellt.
+**Snapshots:** Nach der Einrichtung des Webservers habe ich in Proxmox zwei Snapshots der VM erstellt.
 
 ## Entscheidungen
 
 ### Eigener Benutzer mit sudo statt root
 
 So mache ich nicht versehentlich etwas kaputt. Adminrechte hole ich mir nur für die Befehle, die sie wirklich brauchen.
+
+### SSH-Schlüssel statt Passwort
+
+Ein Passwort kann leichter geknackt werden als ein Schlüssel. Mit dem Schlüssel kann sich nur anmelden, wer den privaten Teil hat, und der bleibt auf meinem PC.
 
 ### Feste IP im Router statt in Debian
 
@@ -70,10 +85,12 @@ Ein Webserver stellt eine Webseite bereit. Damit konnte ich direkt im Browser te
 
 - Eine Bridge arbeitet wie ein virtueller Switch. Über `vmbr0` hängt die VM wie ein eigenes Gerät im Heimnetz.
 - amd64 ist die 64-Bit-Architektur für AMD- und Intel-Prozessoren.
+- Der private Schlüssel unterschreibt, der öffentliche prüft. Deshalb darf der öffentliche auf den Server.
+- Rechte berechnen mit 4 (lesen), 2 (schreiben) und 1 (ausführen). `600` heißt, nur ich darf die Datei lesen und ändern.
 - Fehlermeldungen genau lesen. Bei nginx stand der Tippfehler direkt in der Meldung.
 
 ## Nächste Schritte
 
-- [ ] SSH-Anmeldung mit Schlüssel statt Passwort
+- [ ] SSH-Anmeldung per Passwort abschalten
 - [ ] Samba-Freigabe für Windows-Clients
 - [ ] Backup erstellen und Rücksicherung testen
