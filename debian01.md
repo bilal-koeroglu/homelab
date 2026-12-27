@@ -69,6 +69,8 @@ Danach habe ich mit `systemctl status nginx` geprüft, ob der Dienst läuft. Die
 
 **Snapshots:** Nach der Einrichtung des Webservers habe ich in Proxmox zwei Snapshots der VM erstellt.
 
+**Backup:** Ich habe die VM zusätzlich auf einen USB-Stick gesichert. Wie ich die Rücksicherung getestet habe, steht in der [Übersicht](README.md#datensicherung).
+
 ## Entscheidungen
 
 ### Eigener Benutzer mit sudo statt root
@@ -112,4 +114,3 @@ Ein Webserver stellt eine Webseite bereit. Damit konnte ich direkt im Browser te
 ## Nächste Schritte
 
 - [ ] Samba-Freigabe für Windows-Clients
-- [ ] Backup erstellen und Rücksicherung testen
