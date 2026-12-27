@@ -80,7 +80,7 @@ Für ein Testlabor ausreichend. Produktiv würde ich das Enterprise-Repository n
 - [x] Proxmox VE installieren und aktualisieren
 - [x] Debian-VM mit SSH-Zugang und Webserver
 - [x] SSH-Login per Schlüssel
-- [ ] SSH-Anmeldung per Passwort abschalten
+- [x] SSH-Anmeldung per Passwort abgeschaltet
 - [ ] Samba-Freigabe für Windows-Clients
 - [ ] Backup erstellen und Rücksicherung testen
 - [ ] Active Directory und PowerShell-Skripte
@@ -95,3 +95,4 @@ Für ein Testlabor ausreichend. Produktiv würde ich das Enterprise-Repository n
 | 24.12.2026 | Proxmox VE installiert und aktualisiert |
 | 25.12.2026 | Debian-Server mit SSH und nginx aufgebaut |
 | 26.12.2026 | SSH-Login per Schlüssel eingerichtet |
+| 27.12.2026 | SSH-Anmeldung per Passwort abgeschaltet |
