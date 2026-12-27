@@ -46,6 +46,19 @@ graph TD
 
 Umsetzung, Entscheidungen und Probleme: [debian01.md](debian01.md)
 
+## Datensicherung
+
+Backups liegen auf einem USB-Stick, getrennt von der SSD des Servers. Den Stick habe ich mit ext4 formatiert und in Proxmox als Speicher nur für Backups eingerichtet.
+
+Die Rücksicherung habe ich getestet. Dafür habe ich das Backup von `debian01` als zweite VM mit neuer MAC-Adresse wiederhergestellt und geprüft, ob die Webseite erreichbar ist. Danach habe ich die Test-VM wieder entfernt.
+
+| Eigenschaft | Wert |
+|---|---|
+| Modus | Snapshot, die VM läuft weiter |
+| Komprimierung | ZSTD |
+| Größe | 1,16 GB bei 10 GB Festplatte |
+| Dauer | 23 Sekunden |
+
 ## Entscheidungen
 
 ### Proxmox direkt auf der Hardware statt VMs unter Windows
@@ -64,6 +77,10 @@ Proxmox hat eine statische IP außerhalb des DHCP-Bereichs. `debian01` bekommt v
 
 Die VMs hängen über die Bridge `vmbr0` im Netz und haben eigene MAC-Adressen. Über WLAN funktioniert das normalerweise nicht.
 
+### Backup zusätzlich zu Snapshots
+
+Snapshots liegen auf derselben SSD wie die VM. Geht die SSD kaputt, sind sie auch weg.
+
 ### No-Subscription-Repository
 
 Für ein Testlabor ausreichend. Produktiv würde ich das Enterprise-Repository nehmen, weil die Pakete dort länger getestet sind und es Support gibt.
@@ -81,8 +98,8 @@ Für ein Testlabor ausreichend. Produktiv würde ich das Enterprise-Repository n
 - [x] Debian-VM mit SSH-Zugang und Webserver
 - [x] SSH-Login per Schlüssel
 - [x] SSH-Anmeldung per Passwort abgeschaltet
+- [x] Backup erstellt und Rücksicherung getestet
 - [ ] Samba-Freigabe für Windows-Clients
-- [ ] Backup erstellen und Rücksicherung testen
 - [ ] Active Directory und PowerShell-Skripte
 - [ ] Azure und Entra ID
 - [ ] Netzwerk mit OPNsense, VLANs und WireGuard
@@ -95,4 +112,4 @@ Für ein Testlabor ausreichend. Produktiv würde ich das Enterprise-Repository n
 | 24.12.2026 | Proxmox VE installiert und aktualisiert |
 | 25.12.2026 | Debian-Server mit SSH und nginx aufgebaut |
 | 26.12.2026 | SSH-Login per Schlüssel eingerichtet |
-| 27.12.2026 | SSH-Anmeldung per Passwort abgeschaltet |
+| 27.12.2026 | SSH-Anmeldung per Passwort abgeschaltet, Backup und Rücksicherung getestet |
