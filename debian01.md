@@ -14,7 +14,7 @@ Ich wollte einen eigenen Linux-Server aufbauen, der ohne grafische Oberfläche l
 | Plattform | VM auf Proxmox VE |
 | Ressourcen | 1 Kern, 1 GB RAM, 10 GB Festplatte |
 | Netzwerk | Bridge `vmbr0`, 192.168.178.57 |
-| Dienste | SSH, nginx |
+| Dienste | SSH, nginx, Samba |
 
 ## Umsetzung
 
@@ -67,6 +67,17 @@ echo "<h1>Hallo von debian01</h1>" | sudo tee /var/www/html/index.html
 
 Danach habe ich mit `systemctl status nginx` geprüft, ob der Dienst läuft. Die Seite ist im Heimnetz unter `http://192.168.178.57` erreichbar.
 
+**Samba-Freigabe:** Ich habe Samba installiert und den Ordner `/srv/freigabe` für meinen Windows-PC freigegeben. Nur mein Benutzer hat Zugriff.
+
+```
+[freigabe]
+   path = /srv/freigabe
+   valid users = bilal
+   read only = no
+```
+
+Getestet habe ich die Freigabe mit einer Textdatei. Ich habe sie im Windows-Explorer angelegt und danach auf dem Server gefunden.
+
 **Snapshots:** Nach der Einrichtung des Webservers habe ich in Proxmox zwei Snapshots der VM erstellt.
 
 **Backup:** Ich habe die VM zusätzlich auf einen USB-Stick gesichert. Wie ich die Rücksicherung getestet habe, steht in der [Übersicht](README.md#datensicherung).
@@ -93,6 +104,10 @@ Der Router vergibt die Adressen in meinem Netz. Mit der Reservierung bleibt alle
 
 Ein Webserver stellt eine Webseite bereit. Damit konnte ich direkt im Browser testen, ob der Server von anderen Geräten aus erreichbar ist.
 
+### Samba-Freigabe für den Zugriff aus Windows
+
+So kann ich vom Windows-Explorer aus direkt auf Dateien in der VM zugreifen, ohne mich vorher per SSH zu verbinden.
+
 ## Probleme und Lösungen
 
 | Problem | Ursache | Lösung |
@@ -101,6 +116,7 @@ Ein Webserver stellt eine Webseite bereit. Damit konnte ich direkt im Browser te
 | `Unit ngninx.service could not be found` | Tippfehler im Dienstnamen | `systemctl status nginx` |
 | Passwort wird bei SSH als falsch abgelehnt | Mit Proxmox (.10) statt `debian01` (.57) verbunden, dort gibt es den Benutzer nicht | Richtige IP-Adresse verwendet |
 | nano meldet „Fehler beim Schreiben“ | Tippfehler im Pfad, `config.de` statt `config.d` | Pfad korrigiert |
+| Datei wirkt auf dem Server leer | Windows hat die Endung ausgeblendet, die Datei hieß `.txt.txt` | Mit `ls -l` den richtigen Namen nachgesehen |
 
 ## Was ich gelernt habe
 
@@ -110,7 +126,3 @@ Ein Webserver stellt eine Webseite bereit. Damit konnte ich direkt im Browser te
 - Rechte berechnen mit 4 (lesen), 2 (schreiben) und 1 (ausführen). `600` heißt, nur ich darf die Datei lesen und ändern.
 - Beim Ändern von SSH eine Verbindung offen lassen, damit ich mich nicht aussperre.
 - Fehlermeldungen genau lesen. Bei nginx stand der Tippfehler direkt in der Meldung.
-
-## Nächste Schritte
-
-- [ ] Samba-Freigabe für Windows-Clients
