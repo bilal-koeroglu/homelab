@@ -2,7 +2,7 @@
 
 Mein privates Testlabor. Hier baue ich Schritt für Schritt eine kleine Serverumgebung auf und dokumentiere, was ich gemacht habe, warum und welche Probleme dabei aufgetreten sind.
 
-**Stand:** Dezember 2026, Etappe 1 läuft
+**Stand:** Dezember 2026, Etappe 1 abgeschlossen
 
 ## Überblick
 
@@ -11,7 +11,7 @@ graph TD
     Internet --- Router["Router<br/>192.168.178.1"]
     Router ---|LAN| PVE["Proxmox VE<br/>192.168.178.10"]
     Router -.-|WLAN| Laptop["Laptop<br/>Verwaltung im Browser"]
-    PVE --- DEB["debian01 (Debian 13, nginx)<br/>192.168.178.57"]
+    PVE --- DEB["debian01 (Debian 13, nginx, Samba)<br/>192.168.178.57"]
     PVE -.- DC["Domänencontroller (geplant)<br/>192.168.178.11"]
 ```
 
@@ -42,7 +42,7 @@ graph TD
 | Betriebssystem | Debian 13 |
 | CPU / RAM / Festplatte | 1 Kern / 1 GB / 10 GB |
 | Netzwerk | Bridge `vmbr0`, feste IP über den Router |
-| Dienste | SSH, nginx |
+| Dienste | SSH, nginx, Samba |
 
 Umsetzung, Entscheidungen und Probleme: [debian01.md](debian01.md)
 
@@ -99,7 +99,7 @@ Für ein Testlabor ausreichend. Produktiv würde ich das Enterprise-Repository n
 - [x] SSH-Login per Schlüssel
 - [x] SSH-Anmeldung per Passwort abgeschaltet
 - [x] Backup erstellt und Rücksicherung getestet
-- [ ] Samba-Freigabe für Windows-Clients
+- [x] Samba-Freigabe für Windows-Clients
 - [ ] Active Directory und PowerShell-Skripte
 - [ ] Azure und Entra ID
 - [ ] Netzwerk mit OPNsense, VLANs und WireGuard
@@ -113,3 +113,4 @@ Für ein Testlabor ausreichend. Produktiv würde ich das Enterprise-Repository n
 | 25.12.2026 | Debian-Server mit SSH und nginx aufgebaut |
 | 26.12.2026 | SSH-Login per Schlüssel eingerichtet |
 | 27.12.2026 | SSH-Anmeldung per Passwort abgeschaltet, Backup und Rücksicherung getestet |
+| 28.12.2026 | Samba-Freigabe für Windows eingerichtet, Etappe 1 abgeschlossen |
