@@ -2,7 +2,7 @@
 
 Mein privates Testlabor. Hier baue ich Schritt für Schritt eine kleine Serverumgebung auf und dokumentiere, was ich gemacht habe, warum und welche Probleme dabei aufgetreten sind.
 
-**Stand:** Dezember 2026, Etappe 1 abgeschlossen
+**Stand:** Dezember 2026, Etappe 2 läuft
 
 ## Überblick
 
@@ -12,7 +12,7 @@ graph TD
     Router ---|LAN| PVE["Proxmox VE<br/>192.168.178.10"]
     Router -.-|WLAN| Laptop["Laptop<br/>Verwaltung im Browser"]
     PVE --- DEB["debian01 (Debian 13, nginx, Samba)<br/>192.168.178.57"]
-    PVE -.- DC["Domänencontroller (geplant)<br/>192.168.178.11"]
+    PVE --- DC["dc01 (Windows Server 2025, AD, DNS)<br/>192.168.178.11"]
 ```
 
 ## Hardware
@@ -31,7 +31,7 @@ graph TD
 | Router / Gateway / DNS | 192.168.178.1 | in Betrieb |
 | Proxmox VE | 192.168.178.10 | in Betrieb |
 | debian01 | 192.168.178.57 | in Betrieb |
-| Domänencontroller | 192.168.178.11 | geplant |
+| dc01 | 192.168.178.11 | in Betrieb |
 
 ## Virtuelle Maschinen
 
@@ -45,6 +45,18 @@ graph TD
 | Dienste | SSH, nginx, Samba |
 
 Umsetzung, Entscheidungen und Probleme: [debian01.md](debian01.md)
+
+### dc01
+
+| Eigenschaft | Wert |
+|---|---|
+| Betriebssystem | Windows Server 2025 (Testversion) |
+| CPU / RAM / Festplatte | 2 Kerne / 4 GB / 35 GB |
+| Netzwerk | Bridge `vmbr0`, feste IP in Windows |
+| Rollen | Active Directory, DNS |
+| Domäne | `lab.internal` |
+
+Umsetzung, Entscheidungen und Probleme: [dc01.md](dc01.md)
 
 ## Datensicherung
 
@@ -71,7 +83,7 @@ ZFS bietet mehr Funktionen, braucht aber mehr Arbeitsspeicher.
 
 ### Feste IP-Adressen
 
-Proxmox hat eine statische IP außerhalb des DHCP-Bereichs. `debian01` bekommt vom Router immer dieselbe Adresse. So sind beide immer erreichbar, und es entsteht kein IP-Adresskonflikt.
+Proxmox und `dc01` haben eine statische IP außerhalb des DHCP-Bereichs. `debian01` bekommt vom Router immer dieselbe Adresse. So sind alle immer erreichbar, und es entsteht kein IP-Adresskonflikt.
 
 ### LAN statt WLAN
 
@@ -100,7 +112,8 @@ Für ein Testlabor ausreichend. Produktiv würde ich das Enterprise-Repository n
 - [x] SSH-Anmeldung per Passwort abgeschaltet
 - [x] Backup erstellt und Rücksicherung getestet
 - [x] Samba-Freigabe für Windows-Clients
-- [ ] Active Directory und PowerShell-Skripte
+- [x] Domänencontroller mit Active Directory und DNS
+- [ ] Benutzer und Gruppen, von Hand und mit PowerShell
 - [ ] Azure und Entra ID
 - [ ] Netzwerk mit OPNsense, VLANs und WireGuard
 - [ ] Automatisierung mit Docker und Ansible
@@ -114,3 +127,5 @@ Für ein Testlabor ausreichend. Produktiv würde ich das Enterprise-Repository n
 | 26.12.2026 | SSH-Login per Schlüssel eingerichtet |
 | 27.12.2026 | SSH-Anmeldung per Passwort abgeschaltet, Backup und Rücksicherung getestet |
 | 28.12.2026 | Samba-Freigabe für Windows eingerichtet, Etappe 1 abgeschlossen |
+| 29.12.2026 | Windows Server 2025 als VM installiert |
+| 30.12.2026 | Domäne `lab.internal` aufgebaut |
