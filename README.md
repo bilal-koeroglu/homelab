@@ -55,6 +55,7 @@ Umsetzung, Entscheidungen und Probleme: [debian01.md](debian01.md)
 | Netzwerk | Bridge `vmbr0`, feste IP in Windows |
 | Rollen | Active Directory, DNS |
 | Domäne | `lab.internal` |
+| Skript | [Benutzer aus einer CSV-Liste anlegen](skripte/benutzer-anlegen.ps1) |
 
 Umsetzung, Entscheidungen und Probleme: [dc01.md](dc01.md)
 
@@ -113,7 +114,7 @@ Für ein Testlabor ausreichend. Produktiv würde ich das Enterprise-Repository n
 - [x] Backup erstellt und Rücksicherung getestet
 - [x] Samba-Freigabe für Windows-Clients
 - [x] Domänencontroller mit Active Directory und DNS
-- [ ] Benutzer und Gruppen, von Hand und mit PowerShell
+- [x] Benutzer und Gruppen, von Hand und mit PowerShell
 - [ ] Azure und Entra ID
 - [ ] Netzwerk mit OPNsense, VLANs und WireGuard
 - [ ] Automatisierung mit Docker und Ansible
@@ -129,3 +130,4 @@ Für ein Testlabor ausreichend. Produktiv würde ich das Enterprise-Repository n
 | 28.12.2026 | Samba-Freigabe für Windows eingerichtet, Etappe 1 abgeschlossen |
 | 29.12.2026 | Windows Server 2025 als VM installiert |
 | 30.12.2026 | Domäne `lab.internal` aufgebaut |
+| 31.12.2026 | OUs, Benutzer und Gruppe angelegt, erstes PowerShell-Skript geschrieben |
