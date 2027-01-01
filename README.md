@@ -2,7 +2,7 @@
 
 Mein privates Testlabor. Hier baue ich Schritt für Schritt eine kleine Serverumgebung auf und dokumentiere, was ich gemacht habe, warum und welche Probleme dabei aufgetreten sind.
 
-**Stand:** Dezember 2026, Etappe 2 läuft
+**Stand:** Januar 2027, Etappe 2 läuft
 
 ## Überblick
 
@@ -115,6 +115,8 @@ Für ein Testlabor ausreichend. Produktiv würde ich das Enterprise-Repository n
 - [x] Samba-Freigabe für Windows-Clients
 - [x] Domänencontroller mit Active Directory und DNS
 - [x] Benutzer und Gruppen, von Hand und mit PowerShell
+- [x] Erste Gruppenrichtlinie
+- [ ] Windows-Client in der Domäne
 - [ ] Azure und Entra ID
 - [ ] Netzwerk mit OPNsense, VLANs und WireGuard
 - [ ] Automatisierung mit Docker und Ansible
@@ -131,3 +133,4 @@ Für ein Testlabor ausreichend. Produktiv würde ich das Enterprise-Repository n
 | 29.12.2026 | Windows Server 2025 als VM installiert |
 | 30.12.2026 | Domäne `lab.internal` aufgebaut |
 | 31.12.2026 | OUs, Benutzer und Gruppe angelegt, erstes PowerShell-Skript geschrieben |
+| 01.01.2027 | Erste Gruppenrichtlinie angelegt und geprüft, Windows-Client vorbereitet |
