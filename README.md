@@ -56,7 +56,7 @@ Umsetzung, Entscheidungen und Probleme: [debian01.md](debian01.md)
 | Betriebssystem | Windows Server 2025 (Testversion) |
 | CPU / RAM / Festplatte | 2 Kerne / 4 GB / 35 GB |
 | Netzwerk | Bridge `vmbr0`, feste IP in Windows |
-| Rollen | Active Directory, DNS |
+| Rollen | Active Directory, DNS, Dateifreigabe |
 | Domäne | `lab.internal` |
 | Skript | [Benutzer aus einer CSV-Liste anlegen](skripte/benutzer-anlegen.ps1) |
 
@@ -131,6 +131,8 @@ Für ein Testlabor ausreichend. Produktiv würde ich das Enterprise-Repository n
 - [x] Benutzer und Gruppen, von Hand und mit PowerShell
 - [x] Erste Gruppenrichtlinie
 - [x] Windows-Client in der Domäne
+- [x] Freigabe mit Rechten über Gruppen
+- [ ] Netzlaufwerk per Gruppenrichtlinie
 - [ ] Azure und Entra ID
 - [ ] Netzwerk mit OPNsense, VLANs und WireGuard
 - [ ] Automatisierung mit Docker und Ansible
@@ -148,4 +150,4 @@ Für ein Testlabor ausreichend. Produktiv würde ich das Enterprise-Repository n
 | 30.12.2026 | Domäne `lab.internal` aufgebaut |
 | 31.12.2026 | OUs, Benutzer und Gruppe angelegt, erstes PowerShell-Skript geschrieben |
 | 01.01.2027 | Erste Gruppenrichtlinie angelegt und geprüft, Windows-Client vorbereitet |
-| 02.01.2027 | Windows-Client in die Domäne aufgenommen, Gruppenrichtlinie getestet |
+| 02.01.2027 | Windows-Client in die Domäne aufgenommen, Gruppenrichtlinie getestet, Freigabe für die Buchhaltung eingerichtet |
