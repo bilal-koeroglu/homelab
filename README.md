@@ -13,6 +13,8 @@ graph TD
     Router -.-|WLAN| Laptop["Laptop<br/>Verwaltung im Browser"]
     PVE --- DEB["debian01 (Debian 13, nginx, Samba)<br/>192.168.178.57"]
     PVE --- DC["dc01 (Windows Server 2025, AD, DNS)<br/>192.168.178.11"]
+    Router ---|LAN| PC["Mein PC<br/>Hyper-V"]
+    PC --- CL["client01 (Windows 11)<br/>Mitglied in lab.internal"]
 ```
 
 ## Hardware
@@ -32,6 +34,7 @@ graph TD
 | Proxmox VE | 192.168.178.10 | in Betrieb |
 | debian01 | 192.168.178.57 | in Betrieb |
 | dc01 | 192.168.178.11 | in Betrieb |
+| client01 | per DHCP | bei Bedarf |
 
 ## Virtuelle Maschinen
 
@@ -58,6 +61,17 @@ Umsetzung, Entscheidungen und Probleme: [debian01.md](debian01.md)
 | Skript | [Benutzer aus einer CSV-Liste anlegen](skripte/benutzer-anlegen.ps1) |
 
 Umsetzung, Entscheidungen und Probleme: [dc01.md](dc01.md)
+
+### client01
+
+| Eigenschaft | Wert |
+|---|---|
+| Betriebssystem | Windows 11 Enterprise (Testversion) |
+| CPU / RAM / Festplatte | 2 Kerne / 4 GB / 64 GB |
+| Plattform | Hyper-V auf meinem eigenen PC |
+| Aufgabe | Gruppenrichtlinien und Anmeldung testen |
+
+Umsetzung, Entscheidungen und Probleme: [client01.md](client01.md)
 
 ## Datensicherung
 
@@ -116,7 +130,7 @@ Für ein Testlabor ausreichend. Produktiv würde ich das Enterprise-Repository n
 - [x] Domänencontroller mit Active Directory und DNS
 - [x] Benutzer und Gruppen, von Hand und mit PowerShell
 - [x] Erste Gruppenrichtlinie
-- [ ] Windows-Client in der Domäne
+- [x] Windows-Client in der Domäne
 - [ ] Azure und Entra ID
 - [ ] Netzwerk mit OPNsense, VLANs und WireGuard
 - [ ] Automatisierung mit Docker und Ansible
@@ -134,3 +148,4 @@ Für ein Testlabor ausreichend. Produktiv würde ich das Enterprise-Repository n
 | 30.12.2026 | Domäne `lab.internal` aufgebaut |
 | 31.12.2026 | OUs, Benutzer und Gruppe angelegt, erstes PowerShell-Skript geschrieben |
 | 01.01.2027 | Erste Gruppenrichtlinie angelegt und geprüft, Windows-Client vorbereitet |
+| 02.01.2027 | Windows-Client in die Domäne aufgenommen, Gruppenrichtlinie getestet |
